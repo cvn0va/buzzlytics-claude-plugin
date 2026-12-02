@@ -1,0 +1,28 @@
+{
+  "name": "buzzlytics",
+  "displayName": "Buzzlytics",
+  "version": "1.1.0",
+  "description": "Research public TikTok, Instagram, YouTube, X and multi-platform creators, then turn live data into client-ready prospect audits, renewal reports, breakout radars, CPM optimizations, sponsorship pitches and clipping payout reports.",
+  "author": {
+    "name": "Buzzlytics",
+    "email": "adrian@buzzlytics.io",
+    "url": "https://buzzlytics.io"
+  },
+  "homepage": "https://buzzlytics.io/ai",
+  "privacyPolicyUrl": "https://buzzlytics.io/privacy-policy",
+  "repository": "https://github.com/cvn0va/buzzlytics-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "tiktok",
+    "instagram",
+    "youtube",
+    "creator-analytics",
+    "influencer-marketing",
+    "ugc",
+    "agency",
+    "social-media-audit",
+    "media-kit",
+    "clipping",
+    "breakout-alerts"
+  ]
+}

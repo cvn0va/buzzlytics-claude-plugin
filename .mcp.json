@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "buzzlytics": {
+      "type": "http",
+      "url": "https://api.buzzlytics.io/mcp"
+    }
+  }
+}
