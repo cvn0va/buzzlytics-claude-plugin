@@ -1,0 +1,12 @@
+{
+  "name": "buzzlytics",
+  "version": "1.2.0",
+  "description": "Public TikTok, Instagram, YouTube, X and Facebook creator analytics: look up and compare creators, find breakout posts, report on tracked projects, calculate clipping payouts, and publish prospect audits and media kits. Bundles 7 skills and the hosted Buzzlytics MCP server (OAuth sign-in, no API key).",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "buzzlytics": {
+      "httpUrl": "https://api.buzzlytics.io/mcp",
+      "description": "Official Buzzlytics MCP server (hosted, Streamable HTTP). Signs in with OAuth on first use: Gemini CLI opens a browser to sign in to Buzzlytics. No token or local install required."
+    }
+  }
+}

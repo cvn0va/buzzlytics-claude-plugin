@@ -2,6 +2,11 @@
 
 All notable changes to the Buzzlytics plugin for Claude. Versions follow `version` in `.claude-plugin/plugin.json`.
 
+## 1.2.0 (2026-12-08)
+
+- Gemini CLI extension: `gemini-extension.json` and `GEMINI.md` at the repo root bundle the hosted MCP server and the 7 skills.
+- Install docs for Grok Build, the skills CLI (`npx skills add`), OpenClaw/ClawHub and Qwen Code.
+
 ## 1.1.0 (2026-12-01)
 
 - Skill `weekly-content-optimizer`: compares winning vs underperforming posts, reviews transcripts and audience questions, and drafts next week's hooks.

@@ -36,6 +36,44 @@ Connector only, without the skills:
 claude mcp add --transport http buzzlytics https://api.buzzlytics.io/mcp
 ```
 
+### Gemini CLI
+
+This repo is a [Gemini CLI extension](https://geminicli.com/docs/extensions/) (`gemini-extension.json` at the root). It installs the 7 skills and the hosted Buzzlytics MCP server.
+
+```bash
+gemini extensions install https://github.com/cvn0va/buzzlytics-claude-plugin
+```
+
+Gemini CLI opens a browser to sign in to Buzzlytics on first use. Run `/mcp auth buzzlytics` to sign in again.
+
+### Grok Build
+
+Install **buzzlytics** from the xAI plugin marketplace inside Grok Build. The plugin is read from `.claude-plugin/plugin.json` and `.mcp.json` in this repo.
+
+### Any agent (skills CLI, OpenClaw, Codex, Cursor and more)
+
+Install the skills with the open [skills CLI](https://skills.sh):
+
+```bash
+npx skills add cvn0va/buzzlytics-claude-plugin
+```
+
+On OpenClaw, install from ClawHub:
+
+```bash
+openclaw skills install @cvn0va/buzzlytics
+```
+
+The skills call the Buzzlytics MCP server, so also add the connector to your agent: URL `https://api.buzzlytics.io/mcp`, transport Streamable HTTP, OAuth sign-in.
+
+### Qwen Code
+
+Qwen Code installs Claude Code marketplaces directly:
+
+```bash
+qwen extensions install cvn0va/buzzlytics-claude-plugins:buzzlytics
+```
+
 ### Try it from a local checkout
 
 ```bash
@@ -49,6 +87,7 @@ Manage or revoke access at any time in Buzzlytics under **Settings, Connections*
 
 | Component | What it does |
 |---|---|
+| `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension manifest and context (same MCP server and skills). |
 | `.mcp.json` | Connects to the hosted Buzzlytics MCP server at `https://api.buzzlytics.io/mcp` (Streamable HTTP, OAuth). |
 | `skills/audit-prospect` | Audits a prospect brand or creator against up to 5 competitors and publishes a shareable audit page. |
 | `skills/renewal-report` | Compares a tracked project's current period with the previous one and shares a live dashboard link. |
