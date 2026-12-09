@@ -48,7 +48,7 @@ Gemini CLI opens a browser to sign in to Buzzlytics on first use. Run `/mcp auth
 
 ### Grok Build
 
-Install **buzzlytics** from the xAI plugin marketplace inside Grok Build. The plugin is read from `.claude-plugin/plugin.json` and `.mcp.json` in this repo.
+Install **buzzlytics** from the xAI plugin marketplace inside Grok Build. Grok Build reads `.grok-plugin/plugin.json` (name, logo), `.mcp.json` and `skills/` in this repo.
 
 ### Any agent (skills CLI, OpenClaw, Codex, Cursor and more)
 
