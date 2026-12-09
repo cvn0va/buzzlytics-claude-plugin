@@ -58,11 +58,13 @@ Install the skills with the open [skills CLI](https://skills.sh):
 npx skills add cvn0va/buzzlytics-claude-plugin
 ```
 
-On OpenClaw, install from ClawHub:
+On OpenClaw, install any of the skills from ClawHub, for example:
 
 ```bash
-openclaw skills install @cvn0va/buzzlytics
+openclaw skills install @cvn0va/buzzlytics-audit-prospect
 ```
+
+All 7 are published as `buzzlytics-<skill folder>` (for example `buzzlytics-clipping-payouts`).
 
 The skills call the Buzzlytics MCP server, so also add the connector to your agent: URL `https://api.buzzlytics.io/mcp`, transport Streamable HTTP, OAuth sign-in.
 
@@ -144,7 +146,7 @@ Write: `refresh_creator`, `create_audit_page`, `create_media_kit`, `share_projec
 
 ## Releasing
 
-Run `claude plugin validate .`, bump `version` in `.claude-plugin/plugin.json`, add an entry to `CHANGELOG.md`, and push to `main`.
+Run `claude plugin validate .`, bump `version` in `.claude-plugin/plugin.json` and `gemini-extension.json`, add an entry to `CHANGELOG.md`, push to `main`, then publish a GitHub release tagged `vX.Y.Z`. The release republishes the skills to ClawHub (`.github/workflows/clawhub-publish.yml`) and is what the Gemini CLI gallery indexes. Then bump the pinned `sha` in the xAI plugin marketplace.
 
 ## License
 

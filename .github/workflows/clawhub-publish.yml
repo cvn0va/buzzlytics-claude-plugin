@@ -1,0 +1,46 @@
+name: Publish skills to ClawHub
+
+# Runs on every GitHub release (tag vX.Y.Z). Publishes each folder under skills/
+# to ClawHub as buzzlytics-<folder> at the release version.
+# Needs the repo secret CLAWHUB_TOKEN (from `clawhub token` after `clawhub login`).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish (defaults to .claude-plugin/plugin.json)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish
+        env:
+          CLAWHUB_TOKEN: ${{ secrets.CLAWHUB_TOKEN }}
+          INPUT_VERSION: ${{ inputs.version }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          npm i -g clawhub
+          clawhub login --token "$CLAWHUB_TOKEN" --no-input
+          version="${INPUT_VERSION:-${TAG#v}}"
+          [ -n "$version" ] || version=$(node -p "require('./.claude-plugin/plugin.json').version")
+          for dir in skills/*/; do
+            s=$(basename "$dir")
+            clawhub skill publish "$PWD/$dir" \
+              --slug "buzzlytics-$s" \
+              --version "$version" \
+              --changelog "Release $version. See CHANGELOG.md." \
+              --source-repo "$GITHUB_REPOSITORY" --source-commit "$GITHUB_SHA" --source-path "skills/$s" \
+              --topics tiktok,instagram,creator-analytics,influencer-marketing,buzzlytics
+          done
